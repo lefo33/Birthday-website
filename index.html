@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Nathi!</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #fff8f0;
+    min-height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+section {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    display: none;
+}
+section.active { display: block; animation: fadeIn 1s ease; }
+
+button {
+    padding: 12px 20px;
+    font-size: 1.2em;
+    background: #e63946;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+button:hover { background: #d62828; }
+
+.fade-out { animation: fadeOut 1s forwards; }
+@keyframes fadeOut { to { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+h1, h2 { font-family: 'Fredoka One', cursive; color: #b00020; }
+h1 { font-size: 2em; }
+h2 { font-size: 2.2em; margin-bottom: 10px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 120px);
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.icon {
+    background: white;
+    border: 3px solid #b00020;
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    font-size: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.icon:hover { transform: scale(1.1); }
+.icon img { width: 60px; }
+
+.float {
+    position: absolute;
+    bottom: 0;
+    font-size: 2rem;
+    animation: floatUp 3s ease forwards;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+input[type="text"], input[type="date"] {
+    padding: 10px;
+    font-size: 1em;
+    width: 80%;
+    border-radius: 5px;
+    border: 1px solid #b00020;
+}
+</style>
+</head>
+<body>
+
+<!-- Welcome Screen -->
+<section id="welcome" class="active">
+    <h1>Hey Nathi<br>Happy Birthday💕!</h1>
+    <button onclick="continueToMain()">Click here to continue</button>
+</section>
+
+<!-- Main Screen -->
+<section id="main">
+    <h2>Open these:</h2>
+    <p>I'm a bit nervous, I don't know how you feel about this😅 But here goes nothing... </p>
+    <div class="grid">
+        <div class="icon" onclick="showFlowers()">🌸</div>
+        <div class="icon">🎬</div>
+        <div class="icon" onclick="showLetter()">💌</div>
+        <div class="icon">🗺️</div>
+    </div>
+
+    <!-- Final Words horizontal tab -->
+    <div style="margin-top: 30px;">
+        <button style="padding:12px 30px; font-size:1.2em; background:#ff6f61; border:none; border-radius:10px; cursor:pointer;"
+                onclick="showFinalWords()">Final Words ✉️</button>
+    </div>
+</section>
+
+<!-- Flowers Page -->
+<section id="flowers">
+    <h2>💐 Digital Flowers for You 💐</h2>
+    <p>Do you like real flowers as well?</p>
+    <button onclick="recordAnswer('flowers', 'Yes')">Yes 🌹</button>
+    <button onclick="recordAnswer('flowers', 'No')">No 😔</button>
+    <p id="flowersMsg"></p>
+    <br>
+    <button onclick="goBack()">⬅ Back</button>
+</section>
+
+<!-- Letter Page -->
+<section id="letter">
+    <h2>💌 A Letter for You 💌</h2>
+    <p> Im going to know that today is your birthday for the rest of my life because some things I just can't erase
+may you receive all the best and more, you deserve it
+may you be blessed with many more years to come,
+may today be full of nothing but love,
+may all the good things you want become a reality, may you feel appreciated always,
+I pray that you win and achieve all your dreams, I believe in you always🤍</p>
+    <br>
+    <button onclick="goBack()">⬅ Back</button>
+</section>
+
+<!-- Movie Page -->
+<section id="movie">
+    <h2>🎬 Movie Date?</h2>
+    <p> The third time (I think) we hung out we watched a movie together so, I was thinking we should totally do a 'sequel' Lets go for a movie date? I’ll see if I can book us a private little corner of the cinema. If yes, select when you'll be free? </p>
+    <button onclick="showCalendar('movie')">Yes 🍿</button>
+    <button onclick="recordAnswer('movie', 'No')">No 😔</button>
+    <div id="movieCalendar" style="margin-top:15px; display:none;">
+        <input type="date" id="movieDate" min="2025-10-01" max="2025-10-31" onchange="recordMovieDate(this.value)">
+    </div>
+    <p id="movieMsg"></p>
+    <br>
+    <button onclick="goBack()">⬅ Back</button>
+</section>
+
+<!-- Activity Page -->
+<section id="activity">
+    <h2>🗺️ Your Choice?</h2>
+    <p>If not the movies, where would you like us to go together? Or what would you like me to get you instead?</p>
+    <input type="text" id="activityInput" placeholder="Type an activity">
+    <br><br>
+    <button onclick="recordActivity()">Submit ✅</button>
+    <p id="activityMsg"></p>
+    <br>
+    <button onclick="goBack()">⬅ Back</button>
+</section>
+
+<!-- Final Words Page -->
+<section id="finalWords">
+    <h2>💌 Final Words 💌</h2>
+    <p>Hey Nathi, yoh this took me longer than expected, I couldn't even put all the features I wanted to in here. But I basically built this website because I wanted to make your birthday a bit special and interactive. Every part of this site was made to try to make you smile a bit. Answer as soon as you can so I can get to figuring out your gift using these answers as a guide, and then I should also be able to see you tomorrow, but I hope you're having an amazing day. I hope you like this, Enjoy your special hours, not too much without me though. Happy Birthday once again, Much love, Lefo❤️xx</p>
+    <br>
+    <button onclick="goBack()">⬅ Back</button>
+</section>
+
+<script>
+let answers = {};
+
+function continueToMain() {
+    let welcome = document.getElementById('welcome');
+    welcome.classList.add('fade-out');
+
+    for (let i = 0; i < 6; i++) {
+        let heart = document.createElement("div");
+        heart.className = "float";
+        heart.textContent = "❤️";
+        heart.style.left = Math.random() * 90 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }
+
+    setTimeout(() => {
+        welcome.classList.remove('active');
+        welcome.style.display = "none";
+        document.getElementById('main').classList.add('active');
+    }, 1000);
+}
+
+function showFlowers() {
+    document.getElementById('main').classList.remove('active');
+    document.getElementById('flowers').classList.add('active');
+
+    for (let i = 0; i < 10; i++) {
+        let flower = document.createElement("div");
+        flower.className = "float";
+        flower.textContent = "💐";
+        flower.style.left = Math.random() * 90 + "vw";
+        flower.style.fontSize = (Math.random() * 20 + 25) + "px";
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 3000);
+    }
+}
+
+function showLetter() {
+    document.getElementById('main').classList.remove('active');
+    document.getElementById('letter').classList.add('active');
+}
+
+// Open Movie and Activity tabs
+document.querySelectorAll('.grid .icon')[1].onclick = () => {
+    document.getElementById('main').classList.remove('active');
+    document.getElementById('movie').classList.add('active');
+};
+document.querySelectorAll('.grid .icon')[3].onclick = () => {
+    document.getElementById('main').classList.remove('active');
+    document.getElementById('activity').classList.add('active');
+};
+
+function showCalendar(type) {
+    document.getElementById(type + 'Calendar').style.display = 'block';
+    recordAnswer(type, 'Yes');
+}
+
+function recordAnswer(type, value) {
+    answers[type] = value;
+    console.log("Answer recorded:", type, value);
+    if(type === 'flowers') {
+        document.getElementById('flowersMsg').innerText = "Got it! You chose: " + value.toUpperCase() + " 💖";
+    }
+}
+
+function recordMovieDate(value) {
+    if(value) {
+        answers['movie'] = value;
+        console.log("Answer recorded:", 'movie', value);
+        document.getElementById('movieMsg').innerText = "Got it! You chose: " + value + " 🎬";
+    }
+}
+
+function recordActivity() {
+    const input = document.getElementById('activityInput').value.trim();
+    if(input) {
+        answers['activity'] = input;
+        console.log("Answer recorded:", 'activity', input);
+        document.getElementById('activityMsg').innerText = "Got it! You chose: " + input + " 💖";
+    } else {
+        alert("Please type a location or activity!");
+    }
+}
+
+function showFinalWords() {
+    document.getElementById('main').classList.remove('active');
+    document.getElementById('finalWords').classList.add('active');
+}
+
+function goBack() {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById('main').classList.add('active');
+}
+</script>
+
+</body>
+</html>
